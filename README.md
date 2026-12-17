@@ -6,7 +6,7 @@
 </p>
 
 An IntelliJ Platform / Android Studio plugin that replaces the boring progress bars with two longcats.
-**Irina** (grey, black beret, big appetite) runs to her food bowl. **Hani** (calico) chases her ball of yarn.
+**Irina** (grey and white, golden eyes, big appetite) runs to her food bowl. **Hani** (calico) chases her ball of yarn.
 The more progress, the longer the cat gets.
 
 ## Scenes
@@ -66,7 +66,7 @@ Install the zip with **Settings → Plugins → ⚙ → Install Plugin from Disk
 
 - `paint/` – pure Java2D painters, no IDE dependency, so tests render every scene to PNG headlessly.
 - `ide/` – `CatProgressBarUI` replaces `JProgressBar` painting, plus listeners for Gradle, tests, launch and git.
-- Heads are PNGs (`src/main/resources/cats`), scaled to exact device pixels and cached. Irina's head is brightened so her dark beret stays visible on dark themes.
+- Heads are PNGs (`src/main/resources/cats`), scaled to exact device pixels and cached.
 - Design source of truth: `design/longcat.html` (open in a browser). More in [`docs/PLAN.md`](docs/PLAN.md).
 
 ## License

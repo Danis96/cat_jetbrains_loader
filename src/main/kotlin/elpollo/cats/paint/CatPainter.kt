@@ -530,8 +530,8 @@ private class Frame(
         if (asleep) {
             g.scale(pixels / 256.0, pixels / 256.0)
             if (cat == Cat.IRINA) {
-                eyelid(46.0, 152.0, 18.0, Color(0x55535f))
-                eyelid(127.0, 151.0, 20.0, Color(0x55535f))
+                eyelid(87.0, 138.0, 20.0, Color(0x55535f))
+                eyelid(177.0, 138.0, 20.0, Color(0x55535f))
             } else {
                 eyelid(78.0, 157.0, 23.0, Color(0xa58a66))
                 eyelid(171.0, 157.0, 23.0, Color(0xa58a66))

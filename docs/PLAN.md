@@ -6,7 +6,7 @@ IntelliJ plugin koji standardne progress trake mijenja longcat loaderom: prava g
 
 | | Irina | Hani |
 |---|---|---|
-| Izgled | siva, crna kapa s rozom mašnom | žuta / calico, tamne pruge |
+| Izgled | siva s bijelom bradom i prsima, zlatne oči | žuta / calico, tamne pruge |
 | Debljina | deblja (faktor 1.35), stomak do poda | tanja (faktor 0.8) |
 | Cilj | uvijek zdjelica hrane | uvijek klupko |
 
@@ -54,7 +54,7 @@ Settings (PersistentStateComponent) -> svi iznad
 - **Gradle često ne daje postotak.** Traka je tada indeterminate: svaki scenarij treba i tu varijantu. Za build nije nacrtana: prijedlog je da Irina trči kratkog tijela ka zdjelici koja bježi.
 - **Niske trake.** Dizajn treba oko 24 px. Gdje nema mjesta, crta se tanja verzija bez nogu.
 - **CPU.** Najviše 30 fps, samo dok je traka vidljiva.
-- **Sitna Irina je tamna.** Čeka se slika bez kape, nije blokada.
+- **Sitna Irina je tamna.** Riješeno slikom bez kape, posvijetljenom u `design/src/head.swift`.
 - **Splash screen** je van opsega.
 
 ## Gotovo v1 znači

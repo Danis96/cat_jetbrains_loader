@@ -5,7 +5,7 @@ Redoslijed je bitan. Označi `[x]` tek kad je provjereno. Detalji i pravila: [PL
 ## 0. Dizajn
 - [x] Glave izrezane: `design/irina.png`, `design/hani.png`
 - [x] Preview 4 scenarija: `design/longcat.html`
-- [ ] Slika Irine bez kape (od korisnika, nije blokada)
+- [x] Slika Irine bez kape
 
 ## 1. Setup
 - [ ] Gradle wrapper, Kotlin, IntelliJ Platform Gradle Plugin, JDK = JBR iz Android Studija
