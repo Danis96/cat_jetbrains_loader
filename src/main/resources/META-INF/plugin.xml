@@ -1,0 +1,33 @@
+<idea-plugin>
+    <id>elpollo.irina-hani-loader</id>
+    <name>Irina &amp; Hani Loader</name>
+    <vendor>elpollo</vendor>
+    <description><![CDATA[
+        Progress bars replaced by two longcats: Irina runs to her food bowl, Hani chases her ball of yarn.
+        Gradle build, sync, indexing, tests, app launch and git push/pull each have their own scene.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends optional="true" config-file="irina-hani-android.xml">org.jetbrains.android</depends>
+    <dependencies>
+        <module name="intellij.platform.smRunner"/>
+    </dependencies>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity implementation="elpollo.cats.ide.CatStartup"/>
+        <externalSystemTaskNotificationListener implementation="elpollo.cats.ide.GradleTaskListener"/>
+        <statusBarWidgetFactory id="elpollo.irina-hani" implementation="elpollo.cats.ide.CatWidgetFactory" order="first"/>
+        <applicationConfigurable parentId="preferences.lookFeel" id="elpollo.irina-hani" displayName="Irina &amp; Hani"
+                                 instance="elpollo.cats.ide.CatConfigurable"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener topic="com.intellij.ide.AppLifecycleListener" class="elpollo.cats.ide.CatAppListener"/>
+        <listener topic="com.intellij.ide.ui.LafManagerListener" class="elpollo.cats.ide.CatLafListener"/>
+        <listener topic="com.intellij.openapi.progress.ProgressManagerListener" class="elpollo.cats.ide.GitTaskListener"/>
+    </applicationListeners>
+    <projectListeners>
+        <listener topic="com.intellij.execution.testframework.sm.runner.SMTRunnerEventsListener" class="elpollo.cats.ide.TestListener"/>
+        <listener topic="com.intellij.execution.ExecutionListener" class="elpollo.cats.ide.LaunchListener"/>
+    </projectListeners>
+</idea-plugin>

@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="bs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Longcat loader: Irina i Hani</title>
+<style>
+:root{--bg:#1e1f22;--panel:#2b2d30;--line:#43454a;--fg:#dfe1e5;--dim:#9da0a8;--track:#43454a}
+body.light{--bg:#fff;--panel:#f3f4f7;--line:#d3d5db;--fg:#1e1f22;--dim:#626670;--track:#d3d5db}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:28px 20px 48px}
+h1{font-size:20px;font-weight:600;margin:0}h2{font-size:14px;font-weight:600;margin:32px 0 10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+svg{display:block;width:100%;overflow:visible}
+section{border-top:1px solid var(--line);padding:14px 0 18px}section h2{margin:0}section p{margin:0 0 14px;color:var(--dim)}
+.state{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.state span{color:var(--dim)}
+.ide{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pop{padding:14px 16px;max-width:420px}.pop p{margin:0 0 4px}.pop small{color:var(--dim);font-size:12px}
+.status{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:3px 12px;font-size:12px;color:var(--dim)}.status i{flex:1}.status div{width:170px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:16px}label{display:flex;align-items:center;gap:8px}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px}input[type=range]{width:150px;accent-color:#d98a3d}
+</style></head><body><main>
+<header><h1>Longcat loader</h1><button id="theme">Svijetla tema</button></header>
+<div class="ctl" style="margin:0 0 20px"><label>Napredak <input type="range" id="p" min="0" max="100" value="62"></label><label><input type="checkbox" id="auto" checked> Automatski</label><label>Ishod <select id="end"><option value="ok">Prošao</option><option value="bad">Pao</option></select></label><label>Debljina <input type="range" id="thick" min="6" max="14" value="11"></label><label>Brzina <input type="range" id="sp" min="1" max="10" value="5"></label></div>
+<section><h2>Glavni loader</h2><p>Obje. Irina trči do zdjelice, Hani za klupkom.</p><div id="s1"></div></section>
+<section><h2>Gradle build</h2><p>Irina. Prošao: jede. Pao: zdjelica je prazna.</p><div id="s2"></div></section>
+<section><h2>Indexing</h2><p>Hani. Klupko bježi, kraj nije poznat.</p><div id="s3"></div></section>
+<section><h2>Gradle sync</h2><p>Hani. Nit je napredak. Pao: zapetljala se.</p><div id="s4"></div></section>
+<h2>Prava veličina u IDE-u</h2>
+<div class="ide"><div class="pop"><p>Kopiranje fajlova</p><div id="r1"></div></div><div class="pop"><p>Gradle: assembleDebug</p><div id="r2"></div></div><div class="pop"><p>Gradle sync</p><div id="r4"></div></div>
+<div class="status"><i>main</i>Indexing…<div id="r3"></div></div></div>
+</main><script>
+const IMG={irina:"@I@",hani:"@H@"},$=i=>document.getElementById(i);
+const COAT={hani:["#746a5b","#e08f3e","#4a4238","#fff6ea"],irina:["#686774","#7a7987","#55545f","#f4efe9"]};
+let t=0,last=0,uid=0;
+function body(who,x0,x1,o={}){
+ const [b,p,d,w]=COAT[who],T=+$("thick").value*(who=="irina"?1.35:.8),top=o.flat?21-T*.45:21-T,h=o.flat?T*.45:T,id="c"+(uid++),f=t*(+$("sp").value)*1.6,still=o.still;
+ const a=still?0:Math.sin(f)*2,leg=(x,s)=>`<path d="M${x} ${top+h-3}L${x+s} 23" stroke="${b}" stroke-width="3.4" stroke-linecap="round"/><path d="M${x+s} 23h1.4" stroke="${w}" stroke-width="3" stroke-linecap="round"/>`;
+ let s=`<path d="M${x0+4} ${top+3}C${x0-6} ${top+2} ${x0-7} ${o.flat?20:8+a} ${x0-2} ${o.flat?21:3+a}" fill="none" stroke="${who=="hani"?p:b}" stroke-width="3.2" stroke-linecap="round"/>`;
+ if(!o.flat)s+=leg(x0+5,a)+leg(x0+10,-a)+leg(x1-9,-a)+leg(x1-4,a);
+ s+=`<clipPath id="${id}"><rect x="${x0}" y="${top}" width="${Math.max(h,x1-x0)}" height="${h}" rx="${Math.min(h/2,6)}"/>${who=="irina"&&!o.flat?`<ellipse cx="${(x0+x1)/2}" cy="${top+h-3}" rx="${(x1-x0)*.42}" ry="4.6"/>`:""}</clipPath><g clip-path="url(#${id})"><rect x="${x0}" y="${top}" width="${x1-x0+h}" height="${h}" fill="${b}"/>`;
+ for(let i=0;i*17<x1-x0+10;i++){const x=x0+i*17,r=(i*7)%5;
+  if(who=="hani"){if(i%2==0)s+=`<ellipse cx="${x+6}" cy="${top+1+r*.4}" rx="${8+r}" ry="${h*.48}" fill="${p}"/>`;else s+=`<path d="M${x+2} ${top-1}q2 ${h*.35} 0 ${h*.6}M${x+7} ${top-1}q2 ${h*.3} 0 ${h*.5}" stroke="${d}" stroke-width="1.8" fill="none"/>`}
+  else s+=`<path d="M${x} ${top+1.6}h${7+r}" stroke="${p}" stroke-width="1.5" stroke-linecap="round"/>`}
+ return s+`<rect x="${x0}" y="${top+h*.76}" width="${x1-x0+h}" height="${h}" fill="${w}"/></g>`}
+function head(who,x,o={}){const z=o.z||25,y=o.y??(o.still?0:Math.sin(t*(+$("sp").value)*1.6)*.7);return `<image href="${IMG[who]}" x="${x-z/2}" y="${y-1}" width="${z}" height="${z}" ${o.rot?`transform="rotate(${o.rot} ${x} 13)"`:""}/>`}
+const PINK="#e0708c";
+const heart=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 3C-6-1-3-5 0-2 3-5 6-1 0 3" fill="#e0607e"/>`;
+const bowl=(x,f)=>(f>0?`<path d="M${x-8} 16.5Q${x} ${16.5-11*f} ${x+8} 16.5z" fill="#9a5b2c"/><circle cx="${x-3}" cy="${16-3*f}" r="1.5" fill="#c98245"/><circle cx="${x+2}" cy="${15.5-3.4*f}" r="1.5" fill="#c98245"/>`:"")+`<path d="M${x-11} 16h22l-3 8h-16z" fill="#3f9c93"/><path d="M${x-11} 16h22l-.7 2h-20.6z" fill="#7fcac2"/>`;
+const ball=(x,r,y)=>{y=y??24-r;return `<g transform="translate(${x} ${y}) rotate(${x*57.3/r%360}) scale(${r/6})"><circle r="6" fill="${PINK}"/><path d="M-5-2Q0-5 4-4M-6 1Q0-3 6-1M-4 4Q1 0 5 3M-2-5Q2 0-1 6" fill="none" stroke="#fbd3dc" stroke-width="1" stroke-linecap="round"/></g>`};
+const yarn=(a,b)=>{let d=`M${a} 23.2`;for(let x=a+3;x<b;x+=3)d+=`L${x} ${23+Math.sin(x*.45)*.9}`;return `<path d="${d}L${Math.max(a,b)} 23.4" fill="none" stroke="${PINK}" stroke-width="1.8" stroke-linejoin="round"/>`};
+function put(id,W,inner){$(id).innerHTML=`<svg viewBox="0 -4 ${W} 31" style="overflow:hidden" role="img" aria-label="Loader"><rect x="2" y="23.4" width="${W-4}" height="1.8" rx=".9" fill="var(--track)"/>${inner}</svg>`}
+const FAIL=.7,hop=()=>-Math.abs(Math.sin(t*5))*2.5;
+function both(id,W,p){
+ const k=Math.min(1,W/300),done=p>=1,x=14+p*(W-14-38),li=24+p*76*k,hx=x-li-32,o={still:done};
+ const bx=hx+20-(done?3:0);
+ put(id,W,bowl(W-15,done?.5:1)+body("hani",hx-20-p*60*k,hx,o)+ball(bx,5.5)+head("hani",hx,o)+body("irina",x-li,x,o)+head("irina",x+(done?4:0),done?{y:Math.abs(Math.sin(t*5))*3}:{})+(done?heart(x-12,0,.8)+heart(hx-15,1,.8):""))}
+function build(id,W,p,bad){
+ const f=bad&&p>=FAIL,done=!bad&&p>=1,q=f?FAIL:p,x=24+q*(W-24-38),o={still:done,flat:f};
+ put(id,W,bowl(W-15,f?0:done?.5:1)+(f?`<g style="filter:saturate(.35)">`:"<g>")+body("irina",9,x,o)+head("irina",x+(done?4:f?6:0),f?{rot:72,y:1}:done?{y:Math.abs(Math.sin(t*5))*3}:{})+"</g>"+(done?heart(x-14,0,1)+heart(x-24,4,.6):""))}
+function index(id,W){
+ const L=34+Math.sin(t*2.2)*10,S=W+110,x=(t*(+$("sp").value)*11)%S-5,bx=x+26+Math.sin(t*2.2)*5;
+ put(id,W,yarn(Math.max(2,bx-16),bx)+body("hani",x-L,x)+ball(bx,6,18-Math.abs(Math.sin(t*4))*4)+head("hani",x))}
+function sync(id,W,p,bad){
+ const f=bad&&p>=FAIL,done=!bad&&p>=1,q=f?FAIL:p,r=8-q*3.5,bx=34+q*(W-34-12),x=bx-(done?16:21),o={still:done,flat:f};
+ let s=yarn(2,bx)+body("hani",Math.max(-30,x-40),x,o);
+ if(f){s+=head("hani",x+4,{rot:72,y:1});for(let i=0;i<5;i++)s+=`<ellipse cx="${x-28+i*9}" cy="${17-i%2*2}" rx="${8+i%3}" ry="${6+i%2*2}" transform="rotate(${i*37} ${x-28+i*9} 17)" fill="none" stroke="${PINK}" stroke-width="1.6"/>`;s+=ball(bx+10,r)}
+ else s+=ball(bx,r)+head("hani",x,done?{y:hop()}:{})+(done?heart(x-17,1,1):"");
+ put(id,W,s)}
+function draw(){uid=0;if($("auto").checked)$("p").value=Math.min(100,(t*12)%150);
+ const p=$("p").value/100,bad=$("end").value=="bad";
+ both("s1",300,p);build("s2",300,p,bad);index("s3",300);sync("s4",300,p,bad);
+ both("r1",388,p);build("r2",388,p,bad);sync("r4",388,p,bad);index("r3",170)}
+function loop(m){t+=Math.min(.05,(m-last)/1000);last=m;draw();requestAnimationFrame(loop)}
+$("theme").onclick=e=>e.target.textContent=document.body.classList.toggle("light")?"Tamna tema":"Svijetla tema";
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){$("auto").checked=false;draw();oninput=draw}else requestAnimationFrame(loop);
+</script></body></html>

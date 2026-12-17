@@ -1,0 +1,5 @@
+<idea-plugin>
+    <projectListeners>
+        <listener topic="com.android.tools.idea.gradle.project.build.GradleBuildListener" class="elpollo.cats.ide.AndroidBuildListener"/>
+    </projectListeners>
+</idea-plugin>
